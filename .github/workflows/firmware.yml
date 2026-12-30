@@ -1,0 +1,34 @@
+# Builds the firmware on every push and pull request and keeps the images
+# as a build artifact, as a check that the project builds from a clean
+# checkout. Releases are not made here: their update file is signed with a
+# key that is not on GitHub (see "Releasing" in the README).
+name: Firmware
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.0.3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          ./build_flash.sh release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: josho-firmware
+          if-no-files-found: error
+          path: |
+            build/josho-full.bin
+            build/josho-update.bin

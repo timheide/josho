@@ -1,0 +1,14 @@
+# Josho partition table (16 MB flash).
+# Two app slots: the "Update" menu item installs into the one that is not
+# running, "otadata" remembers which one boots. An empty otadata (after a
+# first install) means slot ota_0.
+# The "storage" partition is the stick's own space for Rubber Ducky scripts,
+# so a payload can run without an SD card.
+# Changing this table needs a flash by USB (josho-full.bin); it clears NVS:
+# saved WiFi, intro flag, Boot setting.
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x5000,
+otadata,  data, ota,     0xe000,   0x2000,
+ota_0,    app,  ota_0,   0x10000,  0x200000,
+storage,  data, fat,     0x210000, 0x400000,
+ota_1,    app,  ota_1,   0x610000, 0x200000,
