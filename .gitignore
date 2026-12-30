@@ -1,0 +1,15 @@
+# ESP-IDF build output and generated config
+build/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+managed_components/
+
+# IDE / editor folders
+.idea/
+.vscode/
+.cursor/
+.pio/
+
+# Display simulator build output
+tools/sim/.build/

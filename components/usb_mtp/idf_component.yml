@@ -1,0 +1,6 @@
+# Pinned: these are the versions the firmware was developed and tested with.
+# TinyUSB itself is pinned too, because CMakeLists.txt switches on its MTP
+# class driver from outside.
+dependencies:
+  espressif/esp_tinyusb: "2.1.1"
+  espressif/tinyusb: "0.21.0~6"

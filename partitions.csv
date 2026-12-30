@@ -1,0 +1,9 @@
+# Josho partition table (16 MB flash).
+# The "storage" partition is the stick's own space for Rubber Ducky scripts,
+# so a payload can run without an SD card. Changing this table needs a one-
+# time "idf.py erase-flash" (it clears NVS: saved WiFi, intro flag, Boot setting).
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x10000,  0x200000,
+storage,  data, fat,     ,         0x400000,
